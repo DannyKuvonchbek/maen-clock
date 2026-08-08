@@ -18,9 +18,9 @@ class MemberService {
   }
 
   /* SPA */
-  public async getRestaurant(): Promise<Member> {
+  public async getMaen(): Promise<Member> {
     const result = await this.memberModel
-      .findOne({ memberType: MemberType.RESTAURANT })
+      .findOne({ memberType: MemberType.MAEN })
       //.lean() yangi nimidr dataset qushmoqchi bo'lsak ishlatamiz leaning vazifasi shu
       .exec();
     //result.target = "test";
@@ -128,7 +128,7 @@ class MemberService {
 
   public async processSignup(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel
-      .findOne({ memberType: MemberType.RESTAURANT })
+      .findOne({ memberType: MemberType.MAEN })
       .exec();
     if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 
