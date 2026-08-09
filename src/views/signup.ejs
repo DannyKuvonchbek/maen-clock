@@ -1,6 +1,6 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+<!-- <link rel="stylesheet" type="text/css" href="/css/signup.css" />
 
 <body>
   <div class="signup-container">
@@ -22,7 +22,7 @@
 
         <div class="sign-input-frame" style="justify-content: space-between">
           <div class="sign-up-frame">
-            <label>Restaurant *</label>
+            <label>Maen *</label>
             <input
               type="text"
               name="memberNick"
@@ -67,7 +67,7 @@
 
         <div class="signup-input-frame">
           <div class="media-frame">
-            <img class="upload-img-frame" src="/img/default.jpeg" />
+            <img class="upload-img-frame" src="/img/luxury-watch.jpg" />
             <div class="upload-container">
               <span class="media-text">Product image</span>
               <div
@@ -90,7 +90,7 @@
                 />
               </div>
               <p class="thumbnail-desc">
-                Please upload restaurant image.<br />
+                Please upload maen image.<br />
                 Attention only:.jpg, .jpeg, or .png. <br />
                 formats allowed!
               </p>
@@ -98,13 +98,172 @@
           </div>
         </div>
 
-        <input name="memberType" value="RESTAURANT" hidden />
+        <input name="memberType" value="MAEN" hidden />
 
         <button class="signup-btn btn" name="signup" type="submit">
           Signup
         </button>
       </div>
     </form>
+  </div>
+
+  <script type="text/javascript" src="/js/signup.js"></script>
+</body> -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+/>
+<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+
+<body>
+  <div class="signup-page">
+    <div class="signup-card">
+      <form
+        onsubmit="return validateSignupForm();"
+        action="/admin/signup"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <div class="signup-form-side">
+          <div class="signup-logo">
+            <i class="bi bi-watch"></i>
+            <span>MAEN WATCH</span>
+          </div>
+
+          <div class="signup-heading">
+            <p class="signup-small-title">JOIN OUR STORE</p>
+
+            <h1>Create<br />Account</h1>
+
+            <p>
+              Create your admin account and start managing your watch store.
+            </p>
+          </div>
+
+          <div class="signup-fields">
+            <div class="signup-row">
+              <div class="signup-field">
+                <label for="memberNick">Username</label>
+
+                <input
+                  id="memberNick"
+                  type="text"
+                  name="memberNick"
+                  class="member-nick"
+                  placeholder="Username"
+                  required
+                />
+              </div>
+
+              <div class="signup-field">
+                <label for="memberPhone">Phone</label>
+
+                <input
+                  id="memberPhone"
+                  type="text"
+                  name="memberPhone"
+                  class="member-phone"
+                  placeholder="Phone number"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="signup-row">
+              <div class="signup-field">
+                <label for="memberPassword">Password</label>
+
+                <input
+                  id="memberPassword"
+                  type="password"
+                  name="memberPassword"
+                  class="member-password"
+                  placeholder="Password"
+                  required
+                />
+              </div>
+
+              <div class="signup-field">
+                <label for="confirmPassword">Repeat password</label>
+
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  name="confirmPassword"
+                  class="confirm-password"
+                  placeholder="Repeat password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="image-upload-section">
+              <img
+                class="upload-img-frame"
+                src="/img/siginup-backround.jpg"
+                alt="Maen image"
+              />
+
+              <div class="upload-details">
+                <label>Maen image</label>
+
+                <div class="file-box preview-image">
+                  <input
+                    class="upload-name"
+                    value="Choose image"
+                    disabled="disabled"
+                  />
+
+                  <label for="input-file" class="file-input-label">
+                    <i class="bi bi-upload"></i>
+                    Upload
+                  </label>
+
+                  <input
+                    type="file"
+                    id="input-file"
+                    class="upload-hidden form-control-file member-image"
+                    name="memberImage"
+                    accept=".jpg,.jpeg,.png"
+                  />
+                </div>
+
+                <p>JPG, JPEG or PNG only</p>
+              </div>
+            </div>
+          </div>
+
+          <input name="memberType" value="MAEN" hidden />
+
+          <button class="signup-btn" name="signup" type="submit">
+            Create account
+            <i class="bi bi-arrow-up-right"></i>
+          </button>
+
+          <div class="signup-bottom">
+            <span>Already have an account?</span>
+            <a href="/admin/login">Login</a>
+          </div>
+        </div>
+      </form>
+
+      <div class="signup-watch-side">
+        <div class="watch-side-overlay"></div>
+
+        <div class="watch-side-content">
+          <p>TIMELESS DESIGN</p>
+
+          <h2>Every second<br />matters.</h2>
+
+          <span> Premium watches. Exceptional moments. </span>
+        </div>
+
+        <div class="watch-side-footer">
+          <i class="bi bi-watch"></i>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script type="text/javascript" src="/js/signup.js"></script>

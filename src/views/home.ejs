@@ -1,41 +1,84 @@
 <%- include('includes/header') %>
 
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+/>
 <link rel="stylesheet" type="text/css" href="/css/home.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.js"></script>
 
 <body>
   <div class="home-container">
     <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
+      <ul class="nav justify-content-end">
+        <!-- <li class="nav-item" style="cursor: pointer">
           <a class="nav-link active" href="/admin">Home</a>
-        </li>
+        </li> -->
         <% if(!member) { %>
-        <li class="nav-item" style="cursor: pointer">
+        <!-- <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/signup">Signup</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
+        </li> -->
+        <!-- <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/login">Login</a>
+        </li> -->
+        <li class="nav-item">
+        <a class="nav-link login-link" href="/admin/login">
+         <i class="bi bi-person login-icon"></i>
+          <san>Login</span>
+        </a>
         </li>
         <% } else { %>
-        <li class="nav-item" style="cursor: pointer">
+        <!-- <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/product/all">Menu</a>
         </li>
         <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
+        </li> -->
+        <!-- <li
           class="nav-item"
           style="cursor: pointer"
           onclick="return confirm('Do you want to logout?')"
         >
           <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
+        </li> -->
         <% } %>
       </ul>
     </div>
+<div class="watch-hero">
+  <div class="watch-overlay"></div>
 
-    <div class="animation-frame">
+  <div class="watch-content">
+    <p class="watch-label">MAEN WATCH ADMIN</p>
+
+    <h1>Welcome to<br /><span>MAEN WATCH</span></h1>
+
+    <p class="watch-description">
+      Manage your watches, products, orders and customers
+      from one elegant dashboard.
+    </p>
+
+    <% if (!member) { %>
+      <a href="/admin/signup" class="watch-button">
+        Enter Admin SignUp
+      </a>
+    <% } else { %>
+      <a href="/admin/product/all" class="watch-button">
+        HOME
+      </a>
+    <% } %>
+  </div>
+
+  <div class="watch-image">
+    <img
+      src="/img/luxury-watch.jpg"
+      alt="Luxury watch"
+    />
+  </div>
+
+  <div class="gold-line gold-line-one"></div>
+  <div class="gold-line gold-line-two"></div>
+</div>
+    <!-- <div class="animation-frame">
       <div class="animation-wrapper">
         <div class="sphere-animation">
           <svg class="sphere" viewBox="0 0 440 440" stroke="rgba(80,80,80,.35)">
@@ -118,7 +161,7 @@
           </svg>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 
   <script type="text/javascript" src="/js/home.js"></script>

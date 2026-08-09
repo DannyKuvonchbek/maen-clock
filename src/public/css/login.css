@@ -1,4 +1,4 @@
-.login-container {
+/* .login-container {
   position: relative;
   width: 100%;
   height: 100%;
@@ -117,7 +117,7 @@
   color: #ffffff;
 }
 
-/* Background animation */
+ Background animation 
 @-webkit-keyframes gradient {
   0% {
     background-position: 0% 50%;
@@ -139,5 +139,344 @@
   }
   100% {
     background-position: 0% 50%;
+  }
+} */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #080a0f;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(5, 7, 11, 0.96) 0%,
+      rgba(5, 7, 11, 0.78) 45%,
+      rgba(5, 7, 11, 0.3) 100%
+    ),
+    url("/img/luxury-watch.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Chap tomondagi luxury branding */
+.login-visual {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 80px;
+  overflow: hidden;
+}
+
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 25% 50%,
+      rgba(212, 175, 55, 0.13),
+      transparent 32%
+    ),
+    linear-gradient(90deg, rgba(5, 7, 11, 0.2), rgba(5, 7, 11, 0.7));
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.brand-label {
+  color: #d4af37;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  margin: 0 0 28px;
+}
+
+.brand-content h1 {
+  color: #ffffff;
+  font-size: clamp(55px, 6vw, 94px);
+  line-height: 0.98;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.brand-content h1 span {
+  color: #d4af37;
+}
+
+.brand-content p:not(.brand-label) {
+  max-width: 390px;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 28px 0;
+}
+
+.back-home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.back-home-button:hover {
+  color: #111111;
+  background: #d4af37;
+  border-color: #d4af37;
+}
+
+/* O'ng tomondagi login card */
+.login-frame {
+  width: min(430px, calc(100% - 50px));
+  align-self: center;
+  justify-self: center;
+  padding: 45px 42px;
+
+  color: #ffffff;
+  background: rgba(13, 16, 22, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.login-top {
+  margin-bottom: 32px;
+}
+
+.login-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+
+  color: #d4af37;
+  font-size: 32px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.login-top h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+
+.login-subtitle {
+  margin: 9px 0 0;
+  color: rgba(255, 255, 255, 0.56);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.register-text {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.register-text a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-text a:hover {
+  color: #f5d77a;
+}
+
+.login-input-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.login-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-input-container label {
+  color: rgba(255, 255, 255, 0.78);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 17px;
+  z-index: 2;
+
+  color: rgba(212, 175, 55, 0.75);
+  font-size: 17px;
+  transform: translateY(-50%);
+}
+
+.login-input-container input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 47px;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  outline: none;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.login-input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.login-input-container input:focus {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.login-btn {
+  width: 100%;
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+
+  color: #111111;
+  background: linear-gradient(135deg, #f5d77a, #b8860b);
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.login-btn:hover {
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid #d4af37;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+  transform: translateY(-2px);
+}
+
+.login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 25px;
+
+  color: rgba(255, 255, 255, 0.38);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.login-footer i {
+  color: #d4af37;
+  font-size: 15px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .login-container {
+    grid-template-columns: 1fr;
+    background-position: 65% center;
+  }
+
+  .login-visual {
+    min-height: 38vh;
+    align-items: flex-end;
+    padding: 40px;
+  }
+
+  .brand-content h1 {
+    font-size: 55px;
+  }
+
+  .brand-content p:not(.brand-label),
+  .back-home-button {
+    display: none;
+  }
+
+  .login-frame {
+    margin: 30px auto 50px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .login-visual {
+    min-height: 30vh;
+    padding: 28px;
+  }
+
+  .brand-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+  }
+
+  .brand-content h1 {
+    font-size: 43px;
+  }
+
+  .login-frame {
+    width: calc(100% - 30px);
+    padding: 32px 25px;
+  }
+
+  .login-top h2 {
+    font-size: 28px;
   }
 }
