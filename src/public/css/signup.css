@@ -436,6 +436,13 @@ body {
 .signup-bottom a:hover {
   color: #142231;
 }
+.dish-container {
+  display: none;
+}
+
+.dish-container.form-visible {
+  display: block;
+}
 
 /* O'ng tomondagi watch panel */
 .signup-watch-side {

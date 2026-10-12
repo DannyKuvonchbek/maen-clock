@@ -41,7 +41,7 @@ productController.getProducts = async (req: Request, res: Response) => {
 
 productController.getProduct = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("getProduct");
+    //console.log("getProduct");
     const { id } = req.params;
     const memberId = req.member?._id ?? null,
       result = await productService.getProduct(memberId, id as string);
@@ -58,7 +58,7 @@ productController.getProduct = async (req: ExtendedRequest, res: Response) => {
 
 productController.getAllproducts = async (req: Request, res: Response) => {
   try {
-    console.log("getAllproducts");
+    //console.log("getAllproducts");
     const data = await productService.getAllproducts();
     console.log("data:", data);
 
@@ -75,9 +75,9 @@ productController.createNewProduct = async (
   res: Response,
 ) => {
   try {
-    console.log("createNewProduct");
-    console.log("req.body:", req.body);
-    console.log("req.files:", req.files);
+    // console.log("createNewProduct");
+    // console.log("req.body:", req.body);
+    // console.log("req.files:", req.files);
 
     if (!req.files?.length) {
       throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);

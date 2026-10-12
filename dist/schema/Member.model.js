@@ -44,7 +44,7 @@ const memberSchema = new mongoose_1.Schema({
     memberStatus: {
         type: String,
         enum: member_enum_1.MemberStatus,
-        default: member_enum_1.MemberStatus.ACTIVE
+        default: member_enum_1.MemberStatus.ACTIVE,
     },
     memberNick: {
         type: String,
@@ -61,9 +61,6 @@ const memberSchema = new mongoose_1.Schema({
         select: false,
         required: true,
     },
-    memberAdress: {
-        type: String,
-    },
     memberAddress: {
         type: String,
     },
@@ -77,6 +74,5 @@ const memberSchema = new mongoose_1.Schema({
         type: Number,
         default: 0,
     },
-}, { timestamps: true } // updateAt, createdAT
-);
+}, { timestamps: true });
 exports.default = mongoose_1.default.model("Member", memberSchema);

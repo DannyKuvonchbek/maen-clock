@@ -9,9 +9,7 @@
         <li class="nav-item" style="cursor: pointer">
           <a class="nav-link active" href="/admin/">Home</a>
         </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
-        </li>
+        
         <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/user/all">Users</a>
         </li>
@@ -29,26 +27,27 @@
       <div class="board">
         <div class="dishes-table">
           <span class="new-dish-txt" style="margin-bottom: 30px">
-            RESTAURANT MENU
+            CLOCKS MENU
           </span>
           <table class="table table-bordered table-hover">
             <thead class="thead-light">
               <tr class="thead-light">
                 <th scope="col">T/r</th>
-                <th scope="col">Product Name</th>
-                <th scope="col">Product Type</th>
-                <th scope="col">Product Volume</th>
-                <th scope="col">Product Price</th>
-                <th scope="col">Product Left Count</th>
+                <th scope="col">Watch Name</th>
+                <th scope="col">Watch Type</th>
+                <th scope="col">Watch Size</th>
+                <th scope="col">Watch Price</th>
+                <th scope="col">Watch Left Count</th>
                 <th scope="col">Status</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <% products.map(function(value,key) { %> 
-            <tbody style="background: white">
+            <tbody style="background: rgba(218, 184, 184, 0.12)">
               <td><%= key + 1 %></td>
               <td><%= value.productName %></td>
               <td><%= value.productCollection %></td>
-              <td><%= value.productCollection === 'DRINK' ? value.productVolume : value.productSize %></td>
+              <td><%= value.productCollection === 'DISH' ? value.productVolume : value.productSize %></td>
               <td><%= value.productPrice %></td>
               <td><%= value.productLeftCount %></td>
               <td>
@@ -58,6 +57,21 @@
                   <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected': '' %> > DELETE </option>
                 </select>
               </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-warning edit-product-btn"
+                  data-id="<%= value._id %>"
+                  data-name="<%= value.productName %>"
+                  data-collection="<%= value.productCollection %>"
+                  data-size="<%= value.productSize %>"
+                  data-price="<%= value.productPrice %>"
+                  data-leftcount="<%= value.productLeftCount %>"
+                  data-desc="<%= value.productDesc || '' %>"
+                >
+                  Update
+                </button>
+              </td>
             </tbody>
             <% }) %>
           </table>
@@ -66,7 +80,7 @@
             style="align-items: flex-end; margin-bottom: 25px"
           >
             <button class="btn btn-primary" id="process-btn">
-              New Product
+              New Watch
             </button>
           </div>
         </div>
@@ -78,11 +92,11 @@
           enctype="multipart/form-data"
         >
           <div class="long-input" style="display: flex; align-items: center">
-            <span class="new-dish-txt">NEW PRODUCT DETAIL</span>
+            <span class="new-dish-txt">NEW WATCH DETAIL</span>
           </div>
           <div class="login-input-frame">
             <div class="long-input">
-              <label>Product Name</label>
+              <label>Watch Name</label>
               <input
                 type="text"
                 placeholder="Name"
@@ -99,7 +113,7 @@
           </div>
           <div class="half-input-frame">
             <div class="half-input">
-              <label>Product Price</label>
+              <label>Watch Price</label>
               <input
                 type="number"
                 placeholder="Price"
@@ -108,7 +122,7 @@
               />
             </div>
             <div class="half-input">
-              <label>Product Left Counts</label>
+              <label>Watch Left Counts</label>
               <input
                 type="number"
                 placeholder="Counts"
@@ -119,27 +133,26 @@
           </div>
           <div class="half-input-frame">
             <div class="half-input">
-              <label>Product Type</label>
+              <label>Watch Type</label>
               <select class="product-collection" name="productCollection">
-                <option value="DISH" selected>Dish</option>
-                <option value="SALAD">Salad</option>
-                <option value="DESSERT">Dessert</option>
-                <option value="DRINK">Drink</option>
-                <option value="OTHER">Other</option>
+                <option value="LUXURY WATCH" selected>Luxury watch</option>
+                <option value="CLASSIC WATCH">Classic watch</option>
+                <option value="FASHION WATCH">Fashion watch</option>
+                <!-- <option value="DRINK">Sport watch</option> -->
+                <option value="SPORT WATCH">Sport watch</option>
               </select>
             </div>
 
             <div class="half-input" id="product-collection">
-              <label>Dish Volume</label>
+              <label>Watch Size</label>
               <select class="product-size" name="productSize">
-                <option value="SMALL">Small</option>
-                <option value="NORMAL" selected>Normal</option>
-                <option value="LARGE">Large</option>
-                <option value="SET">Set</option>
+                <option value="36-38 MM">36 ~ 38 MM</option>
+                <option value="40 MM" selected>40 MM</option>
+                <option value="42-44 MM">42 ~ 44 MM</option>
               </select>
             </div>
 
-            <div class="half-input" id="product-volume" style="display: none">
+            <!-- <div class="half-input" id="product-volume" style="display: none">
               <label>Drink Volume</label>
               <select class="product-volume" name="productVolume">
                 <option value="0.5">0,5 liters</option>
@@ -148,15 +161,15 @@
                 <option value="1.5">1,5 liters</option>
                 <option value="2">2 liters</option>
               </select>
-            </div>
+            </div> -->
           </div>
           <div class="long-input">
-            <label>Product Description</label>
+            <label>Watch Description</label>
             <textarea name="productDesc" class="product-desc"></textarea>
           </div>
 
           <div class="img-frame">
-            <label>Product Images</label>
+            <label>Watch Images</label>
             <div class="media-frame">
               <div class="upload-img-box">
                 <img src="/img/upload.svg" class="1" id="image-section-1" />
@@ -220,6 +233,86 @@
             </button>
           </div>
         </form>
+
+        <form
+          id="update-product-form"
+          class="dish-container"
+          style="display: none; margin-top: 30px;"
+        >
+          <div class="long-input" style="display: flex; align-items: center">
+            <span class="new-dish-txt">UPDATE WATCH DETAIL</span>
+          </div>
+
+          <input type="hidden" class="update-product-id" />
+
+          <div class="login-input-frame">
+            <div class="long-input">
+              <label>Watch Name</label>
+              <input
+                type="text"
+                placeholder="Name"
+                name="productName"
+                class="update-product-name"
+              />
+            </div>
+          </div>
+
+          <div class="half-input-frame">
+            <div class="half-input">
+              <label>Watch Price</label>
+              <input
+                type="number"
+                placeholder="Price"
+                name="productPrice"
+                class="update-product-price"
+              />
+            </div>
+            <div class="half-input">
+              <label>Watch Left Counts</label>
+              <input
+                type="number"
+                placeholder="Counts"
+                name="productLeftCount"
+                class="update-product-left-count"
+              />
+            </div>
+          </div>
+
+          <div class="half-input-frame">
+            <div class="half-input">
+              <label>Watch Type</label>
+              <select class="update-product-collection" name="productCollection">
+                <option value="LUXURY WATCH">Luxury watch</option>
+                <option value="CLASSIC WATCH">Classic watch</option>
+                <option value="FASHION WATCH">Fashion watch</option>
+                <option value="SPORT WATCH">Sport watch</option>
+              </select>
+            </div>
+
+            <div class="half-input">
+              <label>Watch Size</label>
+              <select class="update-product-size" name="productSize">
+                <option value="36-38 MM">36 ~ 38 MM</option>
+                <option value="40 MM">40 MM</option>
+                <option value="42-44 MM">42 ~ 44 MM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="long-input">
+            <label>Watch Description</label>
+            <textarea name="productDesc" class="update-product-desc"></textarea>
+          </div>
+
+          <div class="operation-buttons">
+            <button type="button" class="btn btn-danger" id="cancel-update-btn">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="save-update-btn">
+              Save Changes
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -227,4 +320,4 @@
   <script type="text/javascript" src="/js/products.js"></script>
 </body>
 
-<%- include('includes/footer') %>
+<%-include('includes/footer') %>

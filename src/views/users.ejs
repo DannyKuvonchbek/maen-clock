@@ -30,7 +30,7 @@
           <a class="nav-link active" href="/admin/">Home</a>
         </li>
         <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
+          <a class="nav-link" href="/admin/product/all">Products</a>
         </li>
         <li class="nav-item" style="cursor: pointer">
           <a class="nav-link" href="/admin/user/all">Users</a>
@@ -61,7 +61,7 @@
               </tr>
             </thead>
             <% users.map(function(value, index) { %>
-              <tbody style="background: white">
+              <tbody style="background: rgba(255, 206, 139, 0.32)">
               <td><%= index + 1 %></td>
               <td><%= value.memberNick %></td>
               <td><%= value.memberPhone %></td>

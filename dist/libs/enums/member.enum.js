@@ -4,7 +4,7 @@ exports.MemberStatus = exports.MemberType = void 0;
 var MemberType;
 (function (MemberType) {
     MemberType["USER"] = "USER";
-    MemberType["RESTAURANT"] = "RESTAURANT";
+    MemberType["MAEN"] = "MAEN";
 })(MemberType || (exports.MemberType = MemberType = {}));
 var MemberStatus;
 (function (MemberStatus) {

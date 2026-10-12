@@ -10,7 +10,7 @@ const uploader_1 = __importDefault(require("./libs/utils/uploader"));
 const product_controller_1 = __importDefault(require("./controllers/product.controller"));
 const order_controller_1 = __importDefault(require("./controllers/order.controller"));
 /** Member **/
-router.get("/member/restaurant", member_controller_1.default.getRestaurant);
+router.get("/member/maen", member_controller_1.default.getMaen);
 router.post("/member/login", member_controller_1.default.login);
 router.post("/member/signup", member_controller_1.default.signup);
 router.post("/member/logout", member_controller_1.default.verifyAuth, member_controller_1.default.logout);

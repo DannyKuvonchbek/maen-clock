@@ -45,22 +45,10 @@ class MemberService {
     constructor() {
         this.memberModel = Member_model_1.default;
     }
-    normalizeMember(member) {
-        if (!member)
-            return member;
-        const normalized = member.toObject ? member.toObject() : { ...member };
-        if (normalized.memberAddress === undefined && normalized.memberAdress !== undefined) {
-            normalized.memberAddress = normalized.memberAdress;
-        }
-        if (normalized.memberAdress === undefined && normalized.memberAddress !== undefined) {
-            normalized.memberAdress = normalized.memberAddress;
-        }
-        return normalized;
-    }
     /* SPA */
-    async getRestaurant() {
+    async getMaen() {
         const result = await this.memberModel
-            .findOne({ memberType: member_enum_1.MemberType.RESTAURANT })
+            .findOne({ memberType: member_enum_1.MemberType.MAEN })
             //.lean() yangi nimidr dataset qushmoqchi bo'lsak ishlatamiz leaning vazifasi shu
             .exec();
         //result.target = "test";
@@ -74,7 +62,7 @@ class MemberService {
         try {
             const result = await this.memberModel.create(input);
             result.memberPassword = "";
-            return this.normalizeMember(result.toJSON());
+            return result.toJSON();
         }
         catch (err) {
             throw new Errors_1.default(Errors_1.HttpCode.BAD_REQUEST, Errors_1.Message.USED_NICK_PHONE);
@@ -97,8 +85,7 @@ class MemberService {
         if (!isMatch) {
             throw new Errors_1.default(Errors_1.HttpCode.UNAUTHORIZED, Errors_1.Message.WRONG_PASSWORD);
         }
-        const result = await this.memberModel.findById(member._id).lean().exec();
-        return this.normalizeMember(result);
+        return await this.memberModel.findById(member._id).lean().exec();
     }
     async getMemberDetail(member) {
         const memberId = (0, config_1.shapeIntoMongooseObjectId)(member._id);
@@ -107,23 +94,16 @@ class MemberService {
             .exec();
         if (!result)
             throw new Errors_1.default(Errors_1.HttpCode.NOT_FOUND, Errors_1.Message.NO_DATA_FOUND);
-        return this.normalizeMember(result);
+        return result;
     }
     async updateMember(member, input) {
         const memberId = (0, config_1.shapeIntoMongooseObjectId)(member._id);
-        const updateData = { ...input };
-        if (updateData.memberAddress !== undefined) {
-            updateData.memberAdress = updateData.memberAddress;
-        }
-        if (updateData.memberPhone !== undefined) {
-            updateData.memberPhone = updateData.memberPhone.trim();
-        }
         const result = await this.memberModel
-            .findOneAndUpdate({ _id: memberId }, updateData, { new: true })
+            .findOneAndUpdate({ _id: memberId }, input, { new: true })
             .exec();
         if (!result)
             throw new Errors_1.default(Errors_1.HttpCode.NOT_MODIFIED, Errors_1.Message.UPDATE_FAILED);
-        return this.normalizeMember(result);
+        return result;
     }
     async getTopUsers() {
         const result = await this.memberModel
@@ -151,7 +131,7 @@ class MemberService {
     /** BSSR */
     async processSignup(input) {
         const exist = await this.memberModel
-            .findOne({ memberType: member_enum_1.MemberType.RESTAURANT })
+            .findOne({ memberType: member_enum_1.MemberType.MAEN })
             .exec();
         if (exist)
             throw new Errors_1.default(Errors_1.HttpCode.BAD_REQUEST, Errors_1.Message.CREATE_FAILED);

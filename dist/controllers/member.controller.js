@@ -44,14 +44,14 @@ const memberService = new Member_service_1.default();
 const authService = new Auth_service_1.default();
 // REACT
 const memberController = {};
-memberController.getRestaurant = async (req, res) => {
+memberController.getMaen = async (req, res) => {
     try {
-        console.log("getRestaurant");
-        const result = await memberService.getRestaurant();
+        console.log("getMaen");
+        const result = await memberService.getMaen();
         res.status(Errors_1.HttpCode.OK).json(result);
     }
     catch (err) {
-        console.log("Error, getRestaurant: ", err);
+        console.log("Error, getMaen: ", err);
         if (err instanceof Errors_1.default)
             res.status(err.code).json(err);
         else
@@ -134,12 +134,7 @@ memberController.updateMember = async (req, res) => {
         if (req.file)
             input.memberImage = req.file.path.replace(/\\/, "/");
         const result = await memberService.updateMember(req.member, input);
-        const token = await authService.createToken(result);
-        res.cookie("accessToken", token, {
-            maxAge: config_1.AUTH_TIMER * 3600 * 1000,
-            httpOnly: false,
-        });
-        res.status(Errors_1.HttpCode.OK).json({ member: result, accessToken: token });
+        res.status(Errors_1.HttpCode.OK).json(result);
     }
     catch (err) {
         console.log("Error, updateMember: ", err);

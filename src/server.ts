@@ -1,7 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
 import mongoose from "mongoose";
-import app from "./app";
 
 //mongoosening maqsadi nima 
 // tsp qilib beradi yani 
@@ -9,7 +8,9 @@ import app from "./app";
 
 mongoose
     .connect(process.env.MONGO_URL as string, {})
-    .then((data) => {
+    .then(async () => {
+    // Start the session store only after the database credentials are verified.
+    const { default: app } = await import("./app");
     console.log("MongoDB connection succeed");
     const PORT = process.env.PORT ?? 3003;
     app.listen(PORT, () => {
@@ -19,4 +20,13 @@ mongoose
   });
 })
 
-.catch((err) => console.log("ERROR on connection MongoDB", err));
+.catch((err) => {
+  if (err.code === 8000 || err.code === 18) {
+    console.error(
+      "MongoDB authentication failed. Check MONGO_URL in .env against your Atlas Database Access user and password. Percent-encode special characters in the credentials and verify authSource (admin for Atlas database users).",
+    );
+  } else {
+    console.error("MongoDB startup failed (%s).", err.codeName ?? err.name ?? "unknown error");
+  }
+  process.exitCode = 1;
+});
