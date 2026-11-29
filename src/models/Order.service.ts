@@ -1,5 +1,6 @@
 import { ObjectId } from "mongoose";
 import { shapeIntoMongooseObjectId } from "../libs/config";
+import { ProductStatus } from "../libs/enums/product.enum";
 import Errors, { HttpCode, Message } from "../libs/types/Errors";
 import { Member } from "../libs/types/member";
 import {
@@ -10,8 +11,8 @@ import {
 } from "../libs/types/order";
 import OrderModel from "../schema/Order.model";
 import OrderItemModel from "../schema/OrderItem.model";
+import ProductModel from "../schema/Product.model";
 import { OrderStatus } from "../libs/enums/order.enum";
-import { exec } from "child_process";
 import MemberService from "./Member.service";
 
 class OrderService {
@@ -29,26 +30,72 @@ class OrderService {
     member: Member,
     input: OrderItemInput[],
   ): Promise<Order> {
+    if (
+      !Array.isArray(input) ||
+      input.length === 0 ||
+      input.some(
+        (item) =>
+          !item ||
+          !item.productId ||
+          !Number.isSafeInteger(item.itemQuantity) ||
+          item.itemQuantity < 1,
+      )
+    ) {
+      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+    }
+
+    const pricedItems = input.map((item) => ({
+      ...item,
+      productId: shapeIntoMongooseObjectId(item.productId),
+    }));
+    const products = await ProductModel.find({
+      _id: { $in: pricedItems.map((item) => item.productId) },
+      productStatus: ProductStatus.PROCESS,
+    })
+      .select("_id productPrice")
+      .lean()
+      .exec();
+    const productPrices = new Map(
+      products.map((product) => [String(product._id), product.productPrice]),
+    );
+
+    const trustedItems = pricedItems.map((item) => {
+      const itemPrice = productPrices.get(String(item.productId));
+      if (itemPrice === undefined) {
+        throw new Errors(HttpCode.BAD_REQUEST, Message.NO_DATA_FOUND);
+      }
+      return { ...item, itemPrice };
+    });
+
     const memberId = shapeIntoMongooseObjectId(member._id);
-    const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
-      return accumulator + item.itemPrice * item.itemQuantity;
-    }, 0);
+    const amount = trustedItems.reduce(
+      (accumulator, item) =>
+        accumulator + item.itemPrice * item.itemQuantity,
+      0,
+    );
     const delivery = amount < 100 ? 5 : 0;
 
     try {
       const newOrder: Order = await this.orderModel.create({
         orderTotal: amount + delivery,
         orderDelivery: delivery,
-        memberId: memberId,
+        memberId,
       });
 
-      const orderId = (newOrder as any)._id;
-      console.log("orderId:", orderId);
-      await this.recordOrderItem(orderId, input);
+      try {
+        await this.recordOrderItem((newOrder as any)._id, trustedItems);
+      } catch (err) {
+        await this.orderItemModel
+          .deleteMany({ orderId: (newOrder as any)._id })
+          .exec();
+        await this.orderModel.deleteOne({ _id: (newOrder as any)._id }).exec();
+        throw err;
+      }
 
       return newOrder;
     } catch (err) {
       console.log("Error, model:createOrder:", err);
+      if (err instanceof Errors) throw err;
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }
@@ -57,15 +104,14 @@ class OrderService {
     orderId: ObjectId,
     input: OrderItemInput[],
   ): Promise<void> {
-    const promisedList = input.map(async (item: OrderItemInput) => {
-      item.orderId = orderId;
-      item.productId = shapeIntoMongooseObjectId(item.productId);
-      await this.orderItemModel.create(item);
-      return "INSERTED";
-    });
-
-    const orderItemsState = await Promise.all(promisedList);
-    console.log("orderItemsState:", orderItemsState);
+    await this.orderItemModel.insertMany(
+      input.map((item) => ({
+        orderId,
+        productId: item.productId,
+        itemQuantity: item.itemQuantity,
+        itemPrice: item.itemPrice,
+      })),
+    );
   }
 
   public async getMyOrders(

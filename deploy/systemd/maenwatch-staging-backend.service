@@ -1,0 +1,23 @@
+[Unit]
+Description=MAEN Clock staging backend
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=Danny
+Group=Danny
+WorkingDirectory=/var/www/maenwatch/staging/backend
+EnvironmentFile=/etc/maenwatch/staging-backend.env
+Environment=PORT=2000
+Environment=HOST=127.0.0.1
+Environment=NODE_ENV=production
+Environment=COOKIE_SECURE=false
+ExecStart=/home/Danny/.nvm/versions/node/v22.22.1/bin/node dist/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/var/www/maenwatch/staging/backend/uploads
+[Install]
+WantedBy=multi-user.target

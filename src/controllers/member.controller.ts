@@ -41,10 +41,12 @@ memberController.signup = async (req: Request, res: Response) => {
 
     res.cookie("accessToken", token, {
       maxAge: AUTH_TIMER * 3600 * 1000,
-      httpOnly: false,
+      httpOnly: true,
+      secure: process.env.COOKIE_SECURE === "true",
+      sameSite: "lax",
     });
 
-    res.status(HttpCode.CREATED).json({ member: result, accessToken: token });
+    res.status(HttpCode.CREATED).json({ member: result });
   } catch (err) {
     console.log("Error, signup:", err);
     if (err instanceof Errors) res.status(err.code).json(err);
@@ -60,10 +62,12 @@ memberController.login = async (req: Request, res: Response) => {
     const token = await authService.createToken(result);
     res.cookie("accessToken", token, {
       maxAge: AUTH_TIMER * 3600 * 1000,
-      httpOnly: false,
+      httpOnly: true,
+      secure: process.env.COOKIE_SECURE === "true",
+      sameSite: "lax",
     });
 
-    res.status(HttpCode.OK).json({ member: result, accessToken: token });
+    res.status(HttpCode.OK).json({ member: result });
   } catch (err) {
     console.log("Error,aaaa", err);
     if (err instanceof Errors) res.status(err.code).json(err);
@@ -74,9 +78,10 @@ memberController.login = async (req: Request, res: Response) => {
 memberController.logout = (req: ExtendedRequest, res: Response) => {
   try {
     console.log("logout");
-    res.cookie("accessToken", null, {
-      maxAge: 0,
+    res.clearCookie("accessToken", {
       httpOnly: true,
+      secure: process.env.COOKIE_SECURE === "true",
+      sameSite: "lax",
     });
 
     res.status(HttpCode.OK).json({ logout: true });

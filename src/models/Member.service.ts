@@ -31,10 +31,20 @@ class MemberService {
 
   public async signup(input: MemberInput): Promise<Member> {
     const salt = await bcrypt.genSalt();
-    input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
+    const memberPassword = await bcrypt.hash(input.memberPassword, salt);
 
     try {
-      const result = await this.memberModel.create(input);
+      const result = await this.memberModel.create({
+        memberType: MemberType.USER,
+        memberStatus: MemberStatus.ACTIVE,
+        memberNick: input.memberNick,
+        memberPhone: input.memberPhone,
+        memberPassword,
+        memberAddress: input.memberAddress,
+        memberDesc: input.memberDesc,
+        memberImage: input.memberImage,
+        memberPoints: 0,
+      });
       result.memberPassword = "";
       return result.toJSON();
     } catch (err) {

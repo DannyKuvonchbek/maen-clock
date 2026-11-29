@@ -1,0 +1,18 @@
+[Unit]
+Description=MAEN Clock production frontend
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=Danny
+Group=Danny
+WorkingDirectory=/var/www/maenwatch/production/frontend
+Environment=PORT=1001
+ExecStart=/home/Danny/.nvm/versions/node/v22.22.1/bin/npm run start:prod
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+[Install]
+WantedBy=multi-user.target

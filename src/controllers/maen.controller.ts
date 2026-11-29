@@ -23,6 +23,9 @@ maenController.goHome = (req: Request, res: Response) => {
 
 maenController.getSignup = (req: Request, res: Response) => {
   try {
+    if (process.env.ADMIN_BOOTSTRAP_ENABLED !== "true") {
+      return res.sendStatus(HttpCode.NOT_FOUND);
+    }
     console.log("getSignup");
     res.render("signup");
   } catch (err) {
@@ -42,6 +45,9 @@ maenController.getLogin = (req: Request, res: Response) => {
 
 maenController.processSignup = async (req: AdminRequest, res: Response) => {
   try {
+    if (process.env.ADMIN_BOOTSTRAP_ENABLED !== "true") {
+      return res.sendStatus(HttpCode.NOT_FOUND);
+    }
     console.log("processSignup");
     console.log("req.body:", req.body);
     const file = req.file;

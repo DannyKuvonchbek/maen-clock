@@ -1,0 +1,25 @@
+[Unit]
+Description=MAEN Clock production backend
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=Danny
+Group=Danny
+WorkingDirectory=/var/www/maenwatch/production/backend
+EnvironmentFile=/etc/maenwatch/production-backend.env
+Environment=PORT=1000
+Environment=HOST=127.0.0.1
+Environment=NODE_ENV=production
+Environment=COOKIE_SECURE=true
+ExecStart=/home/Danny/.nvm/versions/node/v22.22.1/bin/node dist/server.js
+Restart=always
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/var/www/maenwatch/production/backend/uploads
+[Install]
+WantedBy=multi-user.target

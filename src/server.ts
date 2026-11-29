@@ -12,8 +12,9 @@ mongoose
     // Start the session store only after the database credentials are verified.
     const { default: app } = await import("./app");
     console.log("MongoDB connection succeed");
-    const PORT = process.env.PORT ?? 3003;
-    app.listen(PORT, () => {
+    const PORT = Number(process.env.PORT ?? 3003);
+    const HOST = process.env.HOST ?? "127.0.0.1";
+    app.listen(PORT, HOST, () => {
       console.info(`The server is running successfully on port ${PORT}`);
       console.info(`Admin project on http://localhost:${PORT}/admin \n`);
 
