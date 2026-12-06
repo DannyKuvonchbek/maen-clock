@@ -20,7 +20,7 @@ const store = new MongoDBStore({
 /** 1-ENTRANCE **/
 const app = express();
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/uploads", express.static("./uploads"));
+app.use("/uploads", express.static(path.resolve(__dirname, "..", "uploads")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 const allowedOrigins = new Set(
